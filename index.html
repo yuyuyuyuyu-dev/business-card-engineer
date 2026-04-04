@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Engineer Business Card v11</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;600&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      /* Gruvbox Light Colors */
+      --gb-bg: #fbf1c7;
+      --gb-fg: #3c3836;
+      --gb-gray: #928374;
+      --gb-orange: #af3a03;
+      --gb-green: #79740e;
+      --gb-purple: #8f3f71;
+      --gb-aqua: #427b58;
+      --gb-blue: #076678;
+      
+      /* Arisu Tachibana Theme */
+      --arisu-blue: rgba(88, 129, 193, 0.25);
+      --arisu-border: rgba(88, 129, 193, 0.6);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'M PLUS 1 Code', monospace;
+    }
+
+    body {
+      background-color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    @page {
+      size: 97mm 61mm;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background-color: white;
+        padding: 0;
+        gap: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card-container {
+        page-break-after: always;
+        box-shadow: none !important;
+      }
+    }
+
+    .card-container {
+      width: 97mm;
+      height: 61mm;
+      background-color: var(--gb-bg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fill-area {
+      padding: 3mm;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .finished-area {
+      width: 91mm;
+      height: 55mm;
+      position: relative;
+    }
+
+    .guaranteed-print-area {
+      width: 85mm;
+      height: 49mm;
+      margin: 3mm;
+      
+      /* ★ これです！この1行が消えていたため絶対座標が迷子になっていました！復活！ */
+      position: relative; 
+      
+      /* ★ 視覚的補正 (Optical Alignment) */
+      padding: 2.5mm 2.5mm 2.5mm 1mm; 
+      box-sizing: border-box;
+      
+      display: flex;
+      align-items: center;
+      
+      /* ガイド線を削除して完成！ */
+    }
+
+    /* -----------------------------------
+       Editor (Neovim) Style
+    ----------------------------------- */
+    .editor-area {
+      display: flex;
+      font-size: 8.5px;
+      line-height: 1.4;
+      color: var(--gb-fg);
+    }
+
+    .line-numbers {
+      color: var(--gb-gray);
+      text-align: right;
+      /* 余計な余白を消し、幅を数字2桁分ギリギリに固定 */
+      width: 12px;
+      padding-right: 4px;
+      user-select: none;
+      border-right: 1px solid #d5c4a1;
+      margin-right: 6px;
+    }
+
+    .code-content {
+      white-space: pre;
+    }
+
+    .hl-anno { color: var(--gb-purple); font-weight: 600; }
+    .hl-keyword { color: var(--gb-orange); font-weight: 600; }
+    .hl-type { color: var(--gb-aqua); }
+    .hl-string { color: var(--gb-green); font-family: 'Noto Sans JP', sans-serif; font-size: 8.5px; }
+    .hl-prop { color: var(--gb-blue); }
+
+    /* -----------------------------------
+       Right Column: Glassmorphism Widget
+    ----------------------------------- */
+    .glass-panel {
+      position: absolute;
+      /* ★ 余白を2.5mmから1.5mmに詰めて、パネルを印字保証範囲のギリギリまで広げます */
+      right: 1.5mm; 
+      top: 1.5mm;
+      bottom: 1.5mm;
+      
+      width: 20mm;
+      
+      background-color: var(--arisu-blue);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid var(--arisu-border);
+      border-radius: 6px;
+      
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      z-index: 10;
+    }
+
+    .qr-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .qr-item span {
+      font-size: 6px;
+      color: #1d2021;
+      font-weight: 700;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .qr-box {
+      width: 16mm;
+      height: 16mm;
+      background-color: white;
+      border-radius: 3px;
+      padding: 1.5mm;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ==============================
+       表面 (日本語)
+  =============================== -->
+  <div class="card-container">
+    <div class="fill-area">
+      <div class="finished-area">
+        <div class="guaranteed-print-area">
+          
+          <div class="editor-area">
+            <div class="line-numbers">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13</div>
+            <div class="code-content"><span class="hl-anno">@Author</span>(<span class="hl-string">"ComposePWA"</span>)
+<span class="hl-keyword">data class</span> <span class="hl-type">Engineer</span>(
+    <span class="hl-keyword">val</span> <span class="hl-prop">name</span> = <span class="hl-string">"小林 勇"</span>,
+    <span class="hl-keyword">val</span> <span class="hl-prop">role</span> = 
+        <span class="hl-string">"プラットフォームエンジニアらしい"</span>,
+    <span class="hl-keyword">val</span> <span class="hl-prop">skills</span> = <span class="hl-keyword">listOf</span>(
+        <span class="hl-string">"Kotlin"</span>,
+        <span class="hl-string">"Compose Multiplatform for Web"</span>,
+        <span class="hl-string">"Android"</span>,
+    ),
+    <span class="hl-keyword">val</span> <span class="hl-prop">portfolio</span> = <span class="hl-string">"https://yuyuyuyuyu.dev"</span>,
+    <span class="hl-keyword">val</span> <span class="hl-prop">email</span> = <span class="hl-string">"yu.kobayashi@yuyuyuyuyu.dev"</span>,
+)</div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="qr-item">
+              <span>ComposePWA</span>
+              <div class="qr-box">
+                <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                  <path d="M1,1 h3 v3 h-3 z M2,2 h1 v1 h-1 z M6,1 h3 v3 h-3 z M7,2 h1 v1 h-1 z M1,6 h3 v3 h-3 z M2,7 h1 v1 h-1 z M5,5 h1 v1 h-1 z M7,6 h2 v1 h-2 z M6,8 h1 v2 h-1 z M8,8 h1 v1 h-1 z" fill="#000"/>
+                </svg>
+              </div>
+            </div>
+            <div class="qr-item">
+              <span>YOUTRUST</span>
+              <div class="qr-box">
+                <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                  <path d="M1,1 h3 v3 h-3 z M2,2 h1 v1 h-1 z M6,1 h3 v3 h-3 z M7,2 h1 v1 h-1 z M1,6 h3 v3 h-3 z M2,7 h1 v1 h-1 z M6,5 h1 v2 h-1 z M8,6 h1 v1 h-1 z M5,8 h2 v1 h-2 z M8,8 h1 v2 h-1 z" fill="#000"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       裏面 (英語)
+  =============================== -->
+  <div class="card-container">
+    <div class="fill-area">
+      <div class="finished-area">
+        <div class="guaranteed-print-area">
+          
+          <div class="editor-area">
+            <div class="line-numbers">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13</div>
+            <div class="code-content"><span class="hl-anno">@Author</span>(<span class="hl-string">"ComposePWA"</span>)
+<span class="hl-keyword">data class</span> <span class="hl-type">Engineer</span>(
+    <span class="hl-keyword">val</span> <span class="hl-prop">name</span> = <span class="hl-string">"Yu Kobayashi"</span>,
+    <span class="hl-keyword">val</span> <span class="hl-prop">role</span> = 
+        <span class="hl-string">"Platform Engineer (Probably)"</span>,
+    <span class="hl-keyword">val</span> <span class="hl-prop">skills</span> = <span class="hl-keyword">listOf</span>(
+        <span class="hl-string">"Kotlin"</span>,
+        <span class="hl-string">"Compose Multiplatform for Web"</span>,
+        <span class="hl-string">"Android"</span>,
+    ),
+    <span class="hl-keyword">val</span> <span class="hl-prop">portfolio</span> = <span class="hl-string">"https://yuyuyuyuyu.dev"</span>,
+    <span class="hl-keyword">val</span> <span class="hl-prop">email</span> = <span class="hl-string">"yu.kobayashi@yuyuyuyuyu.dev"</span>,
+)</div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="qr-item">
+              <span>ComposePWA</span>
+              <div class="qr-box">
+                <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                  <path d="M1,1 h3 v3 h-3 z M2,2 h1 v1 h-1 z M6,1 h3 v3 h-3 z M7,2 h1 v1 h-1 z M1,6 h3 v3 h-3 z M2,7 h1 v1 h-1 z M5,5 h1 v1 h-1 z M7,6 h2 v1 h-2 z M6,8 h1 v2 h-1 z M8,8 h1 v1 h-1 z" fill="#000"/>
+                </svg>
+              </div>
+            </div>
+            <div class="qr-item">
+              <span>YOUTRUST</span>
+              <div class="qr-box">
+                <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                  <path d="M1,1 h3 v3 h-3 z M2,2 h1 v1 h-1 z M6,1 h3 v3 h-3 z M7,2 h1 v1 h-1 z M1,6 h3 v3 h-3 z M2,7 h1 v1 h-1 z M6,5 h1 v2 h-1 z M8,6 h1 v1 h-1 z M5,8 h2 v1 h-2 z M8,8 h1 v2 h-1 z" fill="#000"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
