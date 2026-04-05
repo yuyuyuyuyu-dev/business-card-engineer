@@ -87,18 +87,11 @@
       width: 85mm;
       height: 49mm;
       margin: 3mm;
-      
-      /* ★ これです！この1行が消えていたため絶対座標が迷子になっていました！復活！ */
       position: relative; 
-      
-      /* ★ 視覚的補正 (Optical Alignment) */
       padding: 2.5mm 2.5mm 2.5mm 1mm; 
       box-sizing: border-box;
-      
       display: flex;
       align-items: center;
-      
-      /* ガイド線を削除して完成！ */
     }
 
     /* -----------------------------------
@@ -114,7 +107,6 @@
     .line-numbers {
       color: var(--gb-gray);
       text-align: right;
-      /* 余計な余白を消し、幅を数字2桁分ギリギリに固定 */
       width: 12px;
       padding-right: 4px;
       user-select: none;
@@ -137,19 +129,15 @@
     ----------------------------------- */
     .glass-panel {
       position: absolute;
-      /* ★ 余白を2.5mmから1.5mmに詰めて、パネルを印字保証範囲のギリギリまで広げます */
       right: 1.5mm; 
       top: 1.5mm;
       bottom: 1.5mm;
-      
       width: 20mm;
-      
       background-color: var(--arisu-blue);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid var(--arisu-border);
       border-radius: 6px;
-      
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -185,7 +173,6 @@
       width: 100%;
       height: 100%;
     }
-
   </style>
 </head>
 <body>
@@ -204,7 +191,7 @@
 <span class="hl-keyword">data class</span> <span class="hl-type">Engineer</span>(
     <span class="hl-keyword">val</span> <span class="hl-prop">name</span> = <span class="hl-string">"小林 勇"</span>,
     <span class="hl-keyword">val</span> <span class="hl-prop">role</span> = 
-        <span class="hl-string">"プラットフォームエンジニアらしい"</span>,
+        <span class="hl-string">"デベロッパーツールエンジニア"</span>,
     <span class="hl-keyword">val</span> <span class="hl-prop">skills</span> = <span class="hl-keyword">listOf</span>(
         <span class="hl-string">"Kotlin"</span>,
         <span class="hl-string">"Compose Multiplatform for Web"</span>,
@@ -253,7 +240,7 @@
 <span class="hl-keyword">data class</span> <span class="hl-type">Engineer</span>(
     <span class="hl-keyword">val</span> <span class="hl-prop">name</span> = <span class="hl-string">"Yu Kobayashi"</span>,
     <span class="hl-keyword">val</span> <span class="hl-prop">role</span> = 
-        <span class="hl-string">"Platform Engineer (Probably)"</span>,
+        <span class="hl-string">"Developer Tools Engineer"</span>,
     <span class="hl-keyword">val</span> <span class="hl-prop">skills</span> = <span class="hl-keyword">listOf</span>(
         <span class="hl-string">"Kotlin"</span>,
         <span class="hl-string">"Compose Multiplatform for Web"</span>,
